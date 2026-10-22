@@ -1,0 +1,112 @@
+{
+  "info": {
+    "name": "Notifications API - Bryt Ma Tech Template",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4004"
+    },
+    {
+      "key": "apiKey",
+      "value": "change_this_api_key"
+    },
+    {
+      "key": "providerRef",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Send SMS",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var data = pm.response.json();",
+              "pm.collectionVariables.set('providerRef', data.provider_ref);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/notifications/send",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"channel\":\"sms\",\"to\":\"+256700000000\",\"body\":\"Your OTP is 482913\"}"
+        }
+      }
+    },
+    {
+      "name": "Send Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/notifications/send",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"channel\":\"email\",\"to\":\"client@example.com\",\"subject\":\"Welcome!\",\"body\":\"Thanks for signing up.\"}"
+        }
+      }
+    },
+    {
+      "name": "List Messages",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/notifications"
+      }
+    },
+    {
+      "name": "Simulate Delivery Webhook",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/webhooks/simulate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"provider_ref\":\"{{providerRef}}\",\"status\":\"delivered\"}"
+        }
+      }
+    }
+  ]
+}

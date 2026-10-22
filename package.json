@@ -1,0 +1,14 @@
+{
+  "name": "delight-apis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DELIGHT APIs by Bryt Ma Tech UG: eleven ready-made APIs",
+  "scripts": {
+    "verify": "node scripts/verify.js",
+    "package": "node scripts/package.js"
+  },
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "newman": "^6.2.1"
+  }
+}

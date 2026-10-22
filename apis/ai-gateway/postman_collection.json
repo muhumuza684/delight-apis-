@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "AI-Wrapper API - Bryt Ma Tech Template",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4002"
+    },
+    {
+      "key": "adminSecret",
+      "value": "change_this_admin_secret"
+    },
+    {
+      "key": "clientKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Admin - Create Client Key",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var data = pm.response.json();",
+              "pm.collectionVariables.set('clientKey', data.key);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-admin-secret",
+            "value": "{{adminSecret}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/keys",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"label\":\"Test Client Co\",\"request_limit\":1000}"
+        }
+      }
+    },
+    {
+      "name": "Admin - List Keys",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-admin-secret",
+            "value": "{{adminSecret}}"
+          }
+        ],
+        "url": "{{baseUrl}}/admin/keys"
+      }
+    },
+    {
+      "name": "Chat Completion",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{clientKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/chat/completions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"messages\":[{\"role\":\"user\",\"content\":\"Hello, who are you?\"}]}"
+        }
+      }
+    },
+    {
+      "name": "Check Usage",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{clientKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/usage"
+      }
+    }
+  ]
+}

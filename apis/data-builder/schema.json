@@ -1,0 +1,18 @@
+{
+  "products": {
+    "fields": {
+      "name": { "type": "string", "required": true },
+      "price": { "type": "number", "required": true },
+      "in_stock": { "type": "boolean", "required": false, "default": true },
+      "description": { "type": "string", "required": false }
+    }
+  },
+  "customers": {
+    "fields": {
+      "full_name": { "type": "string", "required": true },
+      "email": { "type": "string", "required": true },
+      "phone": { "type": "string", "required": false },
+      "loyalty_points": { "type": "number", "required": false, "default": 0 }
+    }
+  }
+}

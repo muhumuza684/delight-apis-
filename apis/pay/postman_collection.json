@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "Payments & Mobile Money API - Bryt Ma Tech Template",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4003"
+    },
+    {
+      "key": "merchantKey",
+      "value": "change_this_merchant_key"
+    },
+    {
+      "key": "providerRef",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Charge - Card (Stripe)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var data = pm.response.json();",
+              "pm.collectionVariables.set('providerRef', data.provider_ref);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{merchantKey}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "postman-test-1"
+          }
+        ],
+        "url": "{{baseUrl}}/payments/charge",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"provider\":\"stripe\",\"amount\":5000,\"currency\":\"usd\",\"customer_email\":\"client@example.com\"}"
+        }
+      }
+    },
+    {
+      "name": "Charge - Mobile Money (MTN)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var data = pm.response.json();",
+              "pm.collectionVariables.set('providerRef', data.provider_ref);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{merchantKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/payments/charge",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"provider\":\"mtn\",\"amount\":15000,\"currency\":\"ugx\",\"phone\":\"+256700000000\"}"
+        }
+      }
+    },
+    {
+      "name": "List Transactions",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{merchantKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/payments"
+      }
+    },
+    {
+      "name": "Simulate Webhook (mark success)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/webhooks/simulate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"provider_ref\":\"{{providerRef}}\",\"status\":\"success\"}"
+        }
+      }
+    }
+  ]
+}

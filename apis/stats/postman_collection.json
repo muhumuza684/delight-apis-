@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "Analytics API - Bryt Ma Tech Template",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4010"
+    },
+    {
+      "key": "apiKey",
+      "value": "change_this_api_key"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Track Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/events",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event_name\":\"signup\",\"user_id\":\"user_1\",\"properties\":{\"plan\":\"free\"}}"
+        }
+      }
+    },
+    {
+      "name": "Track Batch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/events/batch",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"events\":[{\"event_name\":\"page_view\",\"user_id\":\"user_1\",\"properties\":{\"page\":\"/home\"}}]}"
+        }
+      }
+    },
+    {
+      "name": "Report - Summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/reports/summary"
+      }
+    },
+    {
+      "name": "Report - Timeseries",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/reports/timeseries?interval=day"
+      }
+    },
+    {
+      "name": "Report - Top Properties",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/reports/top-properties?event_name=page_view&property_key=page"
+      }
+    }
+  ]
+}

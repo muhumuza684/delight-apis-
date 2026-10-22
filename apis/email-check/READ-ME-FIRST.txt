@@ -1,0 +1,6 @@
+1. Install Node.js once (free): https://nodejs.org  (choose the LTS button)
+2. Windows: double-click START.bat.   Mac: double-click START.command.
+3. Open the check page shown in the window. You should see the word ok.
+Leave the window open while you use the API. Close it to stop.
+Developers: see README.md and postman_collection.json in this folder.
+Postman: import postman_collection.json. START has already filled in your keys, so the requests work on the first click. Run them top to bottom.

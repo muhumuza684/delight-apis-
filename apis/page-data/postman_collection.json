@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Scraping API - Bryt Ma Tech Template",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4009"
+    },
+    {
+      "key": "apiKey",
+      "value": "change_this_api_key"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Scrape URL (basic)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/scrape",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"url\":\"https://example.com\"}"
+        }
+      }
+    },
+    {
+      "name": "Scrape URL (custom selectors)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/scrape",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"url\":\"https://example.com\",\"selectors\":{\"page_title\":\"title\"}}"
+        }
+      }
+    }
+  ]
+}

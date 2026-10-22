@@ -1,0 +1,103 @@
+{
+  "info": {
+    "name": "Email Verification API - Bryt Ma Tech Template",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4006"
+    },
+    {
+      "key": "apiKey",
+      "value": "change_this_api_key"
+    },
+    {
+      "key": "otpCode",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Validate Email (real MX check)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/validate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"someone@gmial.com\"}"
+        }
+      }
+    },
+    {
+      "name": "Send Verification Code",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/verify/send",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"newuser@example.com\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var d=pm.response.json();",
+              "if(d.code){pm.collectionVariables.set('otpCode', d.code);}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirm Verification Code",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/verify/confirm",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"newuser@example.com\",\"code\":\"{{otpCode}}\"}"
+        }
+      }
+    }
+  ]
+}
