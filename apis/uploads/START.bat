@@ -1,4 +1,6 @@
 @echo off
+if not exist "%USERPROFILE%\Postman\files" mkdir "%USERPROFILE%\Postman\files"
+if exist "%~dp0sample.png" copy /Y "%~dp0sample.png" "%USERPROFILE%\Postman\files\sample.png" >nul
 cd /d "%~dp0"
 title DELIGHT API
 where node >nul 2>nul
