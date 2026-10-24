@@ -1,0 +1,57 @@
+{
+  "manifest_version": "0.3",
+  "name": "delight-payments",
+  "display_name": "DELIGHT Payments",
+  "version": "1.0.0",
+  "description": "Look up Stripe customers and payments. Writing is off unless you switch it on.",
+  "author": {
+    "name": "Bryt Matech UG",
+    "email": "muhumuzabright26@gmail.com",
+    "url": "https://github.com/muhumuza684/DELIGHT-MCP-SERVERS-"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muhumuza684/DELIGHT-MCP-SERVERS-.git"
+  },
+  "homepage": "https://muhumuza684.github.io/DELIGHT-MCP-SERVERS-/",
+  "support": "mailto:muhumuzabright26@gmail.com",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "ALLOW_WRITE": "${user_config.allow_write}",
+        "STRIPE_SECRET_KEY": "${user_config.stripe_key}"
+      }
+    }
+  },
+  "tools_generated": true,
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "stripe_key": {
+      "description": "Start with a TEST key (sk_test_...). A restricted key is safest.",
+      "sensitive": true,
+      "title": "Stripe key",
+      "type": "string",
+      "required": true
+    },
+    "allow_write": {
+      "description": "Leave OFF unless you really need it. Refunds still ask for confirmation.",
+      "default": false,
+      "title": "Allow changes (create customers, refunds)",
+      "type": "boolean"
+    }
+  }
+}

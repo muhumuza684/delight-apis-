@@ -1,0 +1,50 @@
+{
+  "manifest_version": "0.3",
+  "name": "delight-filesystem",
+  "display_name": "DELIGHT Filesystem",
+  "version": "1.0.0",
+  "description": "Let your AI read and organize files in one folder you choose.",
+  "author": {
+    "name": "Bryt Matech UG",
+    "email": "muhumuzabright26@gmail.com",
+    "url": "https://github.com/muhumuza684/DELIGHT-MCP-SERVERS-"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muhumuza684/DELIGHT-MCP-SERVERS-.git"
+  },
+  "homepage": "https://muhumuza684.github.io/DELIGHT-MCP-SERVERS-/",
+  "support": "mailto:muhumuzabright26@gmail.com",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "ALLOWED_DIR": "${user_config.folder}"
+      }
+    }
+  },
+  "tools_generated": true,
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "folder": {
+      "description": "Your AI can only see and change files inside this folder. Pick a dedicated folder, not your whole drive.",
+      "default": "${DOCUMENTS}",
+      "title": "Folder your AI may use",
+      "type": "directory",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "manifest_version": "0.3",
+  "name": "delight-github",
+  "display_name": "DELIGHT GitHub",
+  "version": "1.0.0",
+  "description": "Let your AI read your repositories, issues and pull requests (read-only).",
+  "author": {
+    "name": "Bryt Matech UG",
+    "email": "muhumuzabright26@gmail.com",
+    "url": "https://github.com/muhumuza684/DELIGHT-MCP-SERVERS-"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/muhumuza684/DELIGHT-MCP-SERVERS-.git"
+  },
+  "homepage": "https://muhumuza684.github.io/DELIGHT-MCP-SERVERS-/",
+  "support": "mailto:muhumuzabright26@gmail.com",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/index.js"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "${user_config.token}"
+      }
+    }
+  },
+  "tools_generated": true,
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "token": {
+      "description": "Create a read-only token at github.com/settings/tokens and paste it here. It is stored securely.",
+      "sensitive": true,
+      "title": "GitHub access token",
+      "type": "string",
+      "required": true
+    }
+  }
+}
